@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unique Calculator</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1d976c, #93f9b9);
+    }
+    .calculator {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        width: 300px;
+    }
+    .display {
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        padding: 15px;
+        font-size: 1.8rem;
+        text-align: right;
+        margin-bottom: 20px;
+        color: #fff;
+        min-height: 50px;
+        word-wrap: break-word;
+    }
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    button {
+        background: rgba(255,255,255,0.15);
+        border: none;
+        padding: 15px;
+        font-size: 1.2rem;
+        border-radius: 10px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    button:hover {
+        background: rgba(255,255,255,0.3);
+        transform: scale(1.05);
+    }
+    button:active {
+        transform: scale(0.98);
+    }
+    .operator {
+        background: rgba(255,165,0,0.7);
+    }
+    .operator:hover {
+        background: rgba(255,165,0,0.9);
+    }
+    .equal {
+        background: rgba(76,175,80,0.8);
+        grid-column: span 2;
+    }
+    .equal:hover {
+        background: rgba(76,175,80,1);
+    }
+    .clear {
+        background: rgba(244,67,54,0.7);
+    }
+    .clear:hover {
+        background: rgba(244,67,54,1);
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="display" id="display"></div>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="appendValue('/')">÷</button>
+        <button onclick="appendValue('*')">×</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('.')">.</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('0')">0</button>
+
+        <button class="equal" onclick="calculateResult()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById('display');
+
+    function appendValue(value) {
+        display.textContent += value;
+    }
+
+    function clearDisplay() {
+        display.textContent = '';
+    }
+
+    function calculateResult() {
+        try {
+            display.textContent = eval(display.textContent);
+        } catch {
+            display.textContent = 'Error';
+        }
+    }
+</script>
+
+</body>
+</html>
